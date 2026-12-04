@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCareConnect | Login</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="welcome-page">
+
+    <main class="welcome-container">
+
+        <div class="welcome-card">
+
+            <div class="stars">
+                <span>★</span>
+                <span>★</span>
+                <span>★</span>
+            </div>
+
+            <div class="pet-logo">🐾</div>
+
+            <h1>Welcome Back!</h1>
+
+            <p class="tagline">
+                Your furry friends missed you.
+            </p>
+
+            {% if error %}
+                <p class="error-message">{{ error }}</p>
+            {% endif %}
+
+            <form action="/login" method="POST"
+                  class="login-form">
+
+                <label for="phone">Phone Number</label>
+
+                <input type="tel"
+                       id="phone"
+                       name="phone"
+                       placeholder="Enter your phone number"
+                       autocomplete="tel"
+                       required>
+
+                <label for="password">Password</label>
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="submit"
+                        class="welcome-btn login-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="account-link">
+                </form>
+
+<a href="/forgot-password" class="forgot-link">
+    Forgot Password?
+</a>
+
+<p class="account-link">
+                New here?
+                <a href="/register">Create an account</a>
+            </p>
+
+            <a href="/" class="explore-link">
+                ← Back to Home
+            </a>
+
+            <p class="love-note">
+                ♡ Happy pets. Happy hearts.
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

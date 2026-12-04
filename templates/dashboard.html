@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCareConnect | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="welcome-page">
+
+<main class="welcome-container">
+
+    <div class="welcome-card">
+
+        <div class="stars">
+            <span>★</span>
+            <span>★</span>
+            <span>★</span>
+        </div>
+
+        <div class="pet-logo">🐾</div>
+
+        <h1>Hello, {{ session['first_name'] }}!</h1>
+
+        <p class="tagline">
+            Welcome to your pet care dashboard.
+        </p>
+
+        <div class="welcome-buttons">
+
+            <a href="/register-pet"
+               class="welcome-btn pet-btn">
+                🐾 Register My Pet
+            </a>
+
+            <a href="/my-pets"
+               class="welcome-btn signup-btn">
+                🐶 My Pets
+            </a>
+
+            <a href="/book-service"
+               class="welcome-btn login-btn">
+                📅 Book a Service
+            </a>
+
+            <a href="/my-bookings"
+               class="welcome-btn booking-btn">
+                📋 My Bookings
+            </a>
+
+        </div>
+
+        <form action="/logout" method="POST">
+
+            <button type="submit"
+                    class="welcome-btn logout-btn">
+                Logout
+            </button>
+
+        </form>
+
+        <p class="love-note">
+            ♡ Happy pets. Happy hearts.
+        </p>
+
+    </div>
+
+</main>
+
+</body>
+</html>

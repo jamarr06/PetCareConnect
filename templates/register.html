@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCareConnect | Sign Up</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="welcome-page">
+
+    <main class="welcome-container">
+
+        <div class="welcome-card">
+
+            <div class="stars">
+                <span>★</span>
+                <span>★</span>
+                <span>★</span>
+            </div>
+
+            <div class="pet-logo">🐾</div>
+
+            <h1>Create an Account</h1>
+
+            <p class="tagline">
+                Join our little pet-loving family!
+            </p>
+
+            {% if error %}
+                <p class="error-message">{{ error }}</p>
+            {% endif %}
+
+            <form action="/register" method="POST"
+                  class="login-form">
+
+                <h3>Personal Information</h3>
+
+                <label for="first_name">First Name</label>
+                <input type="text"
+                       id="first_name"
+                       name="first_name"
+                       placeholder="Enter your first name"
+                       maxlength="50"
+                       required>
+
+                <label for="last_name">Last Name</label>
+                <input type="text"
+                       id="last_name"
+                       name="last_name"
+                       placeholder="Enter your last name"
+                       maxlength="50"
+                       required>
+
+                <label for="email">Email Address</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="Enter your email"
+                       maxlength="100"
+                       required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel"
+                       id="phone"
+                       name="phone"
+                       placeholder="Enter your phone number"
+                       maxlength="20"
+                       required>
+
+                <label for="address">Home Address</label>
+                <input type="text"
+                       id="address"
+                       name="address"
+                       placeholder="Enter your address"
+                       maxlength="255">
+
+                <h3>Login Information</h3>
+
+                <label for="password">Password</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Create a password"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required>
+
+                <label for="confirm_password">
+                    Confirm Password
+                </label>
+                <input type="password"
+                       id="confirm_password"
+                       name="confirm_password"
+                       placeholder="Confirm your password"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required>
+
+                <button type="submit"
+                        class="welcome-btn signup-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="account-link">
+                Already have an account?
+                <a href="/login">Login</a>
+            </p>
+
+            <a href="/" class="explore-link">
+                ← Back to Home
+            </a>
+
+            <p class="love-note">
+                ♡ Happy pets. Happy hearts.
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

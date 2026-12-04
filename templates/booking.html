@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCareConnect | Book a Service</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="welcome-page">
+    <main class="welcome-container">
+        <div class="welcome-card">
+
+            <div class="stars">
+                <span>★</span>
+                <span>★</span>
+                <span>★</span>
+            </div>
+
+            <div class="pet-logo">📅</div>
+
+            <h1>Book a Service</h1>
+
+            <p class="tagline">
+                A little extra love for your pet!
+            </p>
+
+            {% if error %}
+                <p class="error-message">{{ error }}</p>
+            {% endif %}
+
+            {% if pets %}
+
+            <form action="/book-service"
+                  method="POST"
+                  class="login-form">
+
+                <label for="pet_id">Select Your Pet</label>
+
+                <select id="pet_id" name="pet_id" required>
+                    <option value="">Choose your pet</option>
+
+                    {% for pet in pets %}
+                        <option value="{{ pet.PetID }}">
+                            {{ pet.Name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <label for="service_id">Select a Service</label>
+
+                <select id="service_id"
+                        name="service_id" required>
+
+                    <option value="">Choose a service</option>
+
+                    {% for service in services %}
+                        <option value="{{ service.ServiceID }}">
+                            {{ service.ServiceName }}
+                            - ${{ service.BasePrice }}
+                            ({{ service.Duration }} min)
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <label for="provider_id">Select a Provider</label>
+
+                <select id="provider_id"
+                        name="provider_id" required>
+
+                    <option value="">Choose a provider</option>
+
+                    {% for provider in providers %}
+                        <option
+                            value="{{ provider.ProviderID }}"
+                            data-service="{{ provider.ServiceID }}"
+                            hidden disabled>
+
+                            {{ provider.FirstName }}
+                            {{ provider.LastName }}
+
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <label for="date">Appointment Date</label>
+
+                <input type="date"
+                       id="date"
+                       name="date"
+                       min="{{ today }}"
+                       required>
+
+                <label for="time">Appointment Time</label>
+
+                <input type="time"
+                       id="time"
+                       name="time"
+                       required>
+
+                <div class="booking-note">
+                    ♡ Your appointment will be checked
+                    against the provider's availability.
+                </div>
+
+                <button type="submit"
+                        class="welcome-btn signup-btn">
+                    Confirm Booking
+                </button>
+
+            </form>
+
+            {% else %}
+
+                <p class="error-message">
+                    Please register a pet before booking a service.
+                </p>
+
+                <a href="/register-pet"
+                   class="welcome-btn pet-btn">
+                    Register My Pet
+                </a>
+
+            {% endif %}
+
+            <a href="/dashboard" class="explore-link">
+                ← Back to Dashboard
+            </a>
+
+            <p class="love-note">
+                ♡ Happy pets. Happy hearts.
+            </p>
+
+        </div>
+    </main>
+
+    <script>
+        const service = document.getElementById("service_id");
+        const provider = document.getElementById("provider_id");
+
+        if (service && provider) {
+            service.addEventListener("change", function () {
+
+                provider.value = "";
+
+                for (const option of provider.options) {
+
+                    if (option.value === "") continue;
+
+                    const matches =
+                        option.dataset.service === service.value;
+
+                    option.hidden = !matches;
+                    option.disabled = !matches;
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

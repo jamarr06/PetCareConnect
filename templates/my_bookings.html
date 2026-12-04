@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCareConnect | My Bookings</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="welcome-page">
+    <main class="welcome-container">
+        <div class="welcome-card">
+
+            <div class="stars">
+                <span>★</span>
+                <span>★</span>
+                <span>★</span>
+            </div>
+
+            <div class="pet-logo">📋</div>
+
+            <h1>My Bookings</h1>
+
+            <p class="tagline">
+                Keep track of your pet's appointments.
+            </p>
+
+            {% for booking in bookings %}
+
+                <div class="booking-summary">
+
+                    <h3>{{ booking.ServiceName }}</h3>
+
+                    <p><strong>Pet:</strong>
+                        {{ booking.PetName }}</p>
+
+                    <p><strong>Provider:</strong>
+                        {{ booking.ProviderName }}</p>
+
+                    <p><strong>Date:</strong>
+                        {{ booking.StartDateTime.strftime('%B %d, %Y') }}</p>
+
+                    <p><strong>Time:</strong>
+                        {{ booking.StartDateTime.strftime('%I:%M %p') }}</p>
+
+                    <p><strong>Status:</strong>
+                        {{ booking.Status }}</p>
+
+                    {% if booking.Status in ['Confirmed', 'Pending']
+                          and booking.StartDateTime > now %}
+
+                        <form action="/cancel-booking/{{ booking.BookingID }}"
+                              method="POST"
+                              onsubmit="return confirm('Cancel this appointment?');">
+
+                            <button type="submit"
+                                    class="cancel-btn">
+                                Cancel Appointment
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+            {% else %}
+
+                <p class="welcome-description">
+                    You haven't booked any appointments yet.
+                </p>
+
+            {% endfor %}
+
+            <div class="welcome-buttons">
+
+                <a href="/book-service"
+                   class="welcome-btn signup-btn">
+                    Book a New Service
+                </a>
+
+                <a href="/dashboard"
+                   class="welcome-btn pet-btn">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+            <p class="love-note">
+                ♡ Happy pets. Happy hearts.
+            </p>
+
+        </div>
+    </main>
+</body>
+</html>

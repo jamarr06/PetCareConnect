@@ -1,0 +1,25 @@
+USE petcareconnect;
+
+INSERT INTO `Service` (`ServiceID`, `ServiceName`, `Description`, `BasePrice`, `Duration`, `ServiceType`) VALUES ('1', 'Dog Walking', 'Walking and exercising your dog', '20.00', '30', 'Walking');
+INSERT INTO `Service` (`ServiceID`, `ServiceName`, `Description`, `BasePrice`, `Duration`, `ServiceType`) VALUES ('2', 'Pet Sitting', 'In-home supervision and pet care', '40.00', '60', 'Sitting');
+INSERT INTO `Service` (`ServiceID`, `ServiceName`, `Description`, `BasePrice`, `Duration`, `ServiceType`) VALUES ('3', 'Mobile Grooming', 'Pet grooming at your home', '50.00', '60', 'Grooming');
+INSERT INTO `Service` (`ServiceID`, `ServiceName`, `Description`, `BasePrice`, `Duration`, `ServiceType`) VALUES ('4', 'Drop-in Care', 'Feeding and checking on your pet', '15.00', '30', 'Home Care');
+INSERT INTO `Provider` (`ProviderID`, `FirstName`, `LastName`, `Email`, `Phone`, `Bio`, `ServiceArea`, `HourlyRate`, `ProfilePhoto`, `PasswordHash`) VALUES ('1', 'Sarah', 'Johnson', 'sarah@example.com', '9565550101', 'Experienced pet sitter and dog walker', 'Brownsville', '25.00', NULL, 'disabled');
+INSERT INTO `Provider` (`ProviderID`, `FirstName`, `LastName`, `Email`, `Phone`, `Bio`, `ServiceArea`, `HourlyRate`, `ProfilePhoto`, `PasswordHash`) VALUES ('2', 'Michael', 'Garcia', 'michael@example.com', '9565550102', 'Professional pet groomer', 'Brownsville', '35.00', NULL, 'disabled');
+INSERT INTO `Provider` (`ProviderID`, `FirstName`, `LastName`, `Email`, `Phone`, `Bio`, `ServiceArea`, `HourlyRate`, `ProfilePhoto`, `PasswordHash`) VALUES ('3', 'Emily', 'Martinez', 'emily@example.com', '9565550103', 'Experienced in daily pet care', 'Brownsville', '20.00', NULL, 'disabled');
+INSERT INTO `ProviderService` (`ProviderID`, `ServiceID`) VALUES ('1', '1');
+INSERT INTO `ProviderService` (`ProviderID`, `ServiceID`) VALUES ('3', '1');
+INSERT INTO `ProviderService` (`ProviderID`, `ServiceID`) VALUES ('1', '2');
+INSERT INTO `ProviderService` (`ProviderID`, `ServiceID`) VALUES ('3', '2');
+INSERT INTO `ProviderService` (`ProviderID`, `ServiceID`) VALUES ('2', '3');
+INSERT INTO `ProviderService` (`ProviderID`, `ServiceID`) VALUES ('3', '4');
+INSERT INTO `Availability` (`AvailabilityID`, `ProviderID`, `DayOfWeek`, `StartTime`, `EndTime`) VALUES ('1', '1', 'Monday', '8:00:00', '17:00:00');
+INSERT INTO `Availability` (`AvailabilityID`, `ProviderID`, `DayOfWeek`, `StartTime`, `EndTime`) VALUES ('2', '1', 'Wednesday', '8:00:00', '17:00:00');
+INSERT INTO `Availability` (`AvailabilityID`, `ProviderID`, `DayOfWeek`, `StartTime`, `EndTime`) VALUES ('3', '1', 'Friday', '8:00:00', '17:00:00');
+INSERT INTO `Availability` (`AvailabilityID`, `ProviderID`, `DayOfWeek`, `StartTime`, `EndTime`) VALUES ('4', '2', 'Tuesday', '9:00:00', '18:00:00');
+INSERT INTO `Availability` (`AvailabilityID`, `ProviderID`, `DayOfWeek`, `StartTime`, `EndTime`) VALUES ('5', '2', 'Thursday', '9:00:00', '18:00:00');
+INSERT INTO `Availability` (`AvailabilityID`, `ProviderID`, `DayOfWeek`, `StartTime`, `EndTime`) VALUES ('6', '2', 'Saturday', '9:00:00', '18:00:00');
+INSERT INTO `Availability` (`AvailabilityID`, `ProviderID`, `DayOfWeek`, `StartTime`, `EndTime`) VALUES ('7', '3', 'Monday', '10:00:00', '18:00:00');
+INSERT INTO `Availability` (`AvailabilityID`, `ProviderID`, `DayOfWeek`, `StartTime`, `EndTime`) VALUES ('8', '3', 'Wednesday', '10:00:00', '18:00:00');
+INSERT INTO `Availability` (`AvailabilityID`, `ProviderID`, `DayOfWeek`, `StartTime`, `EndTime`) VALUES ('9', '3', 'Friday', '10:00:00', '18:00:00');
+INSERT INTO `Availability` (`AvailabilityID`, `ProviderID`, `DayOfWeek`, `StartTime`, `EndTime`) VALUES ('10', '3', 'Sunday', '10:00:00', '18:00:00');

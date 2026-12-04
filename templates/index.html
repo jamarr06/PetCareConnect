@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCareConnect | Welcome</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="welcome-page">
+
+    <main class="welcome-container">
+
+        <div class="welcome-card">
+
+            <div class="stars">
+                <span>✦</span>
+                <span>★</span>
+                <span>✦</span>
+            </div>
+
+            <div class="pet-logo">🐾</div>
+
+            <h1>Pet Care <span>Connect</span></h1>
+
+            <p class="tagline">
+                Happy pets. Happy hearts.
+            </p>
+
+            <p class="welcome-description">
+                Find trusted care for your furry friends,
+                because they deserve a little extra love.
+            </p>
+
+            <div class="welcome-buttons">
+
+                <a href="/login" class="welcome-btn login-btn">
+                    Login
+                </a>
+
+                <a href="/register" class="welcome-btn signup-btn">
+                    Sign Up
+                </a>
+
+                <a href="/register-pet" class="welcome-btn pet-btn">
+                    Register My Pet
+                </a>
+
+            </div>
+
+            <a href="#services" class="explore-link">
+                Explore our services ↓
+            </a>
+
+            <p class="love-note">
+                ♡ Made for you and your furry friends.
+            </p>
+
+        </div>
+
+    </main>
+
+    <section id="services">
+
+        <h2>Care for Every Paw</h2>
+
+        <p class="section-description">
+            A little something for every pet.
+        </p>
+
+        <div class="service-container">
+
+            {% for service in services %}
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    {% if service.ServiceName == 'Dog Walking' %}
+                        🐕
+                    {% elif service.ServiceName == 'Pet Sitting' %}
+                        🐈
+                    {% elif service.ServiceName == 'Mobile Grooming' %}
+                        🛁
+                    {% else %}
+                        🐾
+                    {% endif %}
+                </div>
+
+                <h3>{{ service.ServiceName }}</h3>
+
+                <p>{{ service.Description }}</p>
+
+                <p>{{ service.Duration }} minutes</p>
+
+                <h4>${{ service.BasePrice }}</h4>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>🐾 PetCareConnect</p>
+        <p>© 2026 PetCareConnect. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

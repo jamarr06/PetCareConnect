@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCareConnect | Register Pet</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="welcome-page">
+    <main class="welcome-container">
+        <div class="welcome-card">
+
+            <div class="stars">
+                <span>★</span>
+                <span>★</span>
+                <span>★</span>
+            </div>
+
+            <div class="pet-logo">🐾</div>
+
+            <h1>Register My Pet</h1>
+
+            <p class="tagline">
+                Tell us about your furry friend!
+            </p>
+
+            {% if error %}
+                <p class="error-message">{{ error }}</p>
+            {% endif %}
+
+            <form action="/register-pet"
+                  method="POST"
+                  class="login-form">
+
+                <label for="name">Pet Name</label>
+                <input type="text"
+                       id="name"
+                       name="name"
+                       maxlength="50"
+                       required>
+
+                <label for="species">Species</label>
+                <select id="species" name="species" required>
+                    <option value="">Select species</option>
+                    <option value="Dog">Dog</option>
+                    <option value="Cat">Cat</option>
+                    <option value="Bird">Bird</option>
+                    <option value="Rabbit">Rabbit</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="breed">Breed</label>
+                <input type="text"
+                       id="breed"
+                       name="breed"
+                       maxlength="50">
+
+                <label for="age">Age (Years)</label>
+                <input type="number"
+                       id="age"
+                       name="age"
+                       min="0"
+                       max="100">
+
+                <label for="medical_needs">
+                    Medical Needs
+                </label>
+                <textarea id="medical_needs"
+                          name="medical_needs"
+                          placeholder="Allergies, medications or health conditions"></textarea>
+
+                <label for="temperament">
+                    Temperament Notes
+                </label>
+                <textarea id="temperament"
+                          name="temperament"
+                          placeholder="Friendly, shy, energetic, etc."></textarea>
+
+                <button type="submit"
+                        class="welcome-btn pet-btn">
+                    Register Pet
+                </button>
+
+            </form>
+
+            <a href="/dashboard" class="explore-link">
+                ← Back to Dashboard
+            </a>
+
+            <p class="love-note">
+                ♡ Every pet deserves love.
+            </p>
+
+        </div>
+    </main>
+</body>
+</html>

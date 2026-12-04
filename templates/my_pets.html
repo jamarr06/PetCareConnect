@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCareConnect | My Pets</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="welcome-page">
+
+<main class="welcome-container">
+
+    <div class="welcome-card">
+
+        <div class="stars">
+            <span>★</span>
+            <span>★</span>
+            <span>★</span>
+        </div>
+
+        <div class="pet-logo">🐾</div>
+
+        <h1>My Pets</h1>
+
+        <p class="tagline">
+            Your little family members.
+        </p>
+
+        {% for pet in pets %}
+
+        <div class="pet-profile">
+
+            <div class="pet-avatar">
+
+                {% if pet.Species == 'Dog' %}
+                    🐶
+                {% elif pet.Species == 'Cat' %}
+                    🐱
+                {% elif pet.Species == 'Bird' %}
+                    🐦
+                {% elif pet.Species == 'Rabbit' %}
+                    🐰
+                {% else %}
+                    🐾
+                {% endif %}
+
+            </div>
+
+            <h2>{{ pet.Name }}</h2>
+
+            <p>
+                <strong>Species:</strong>
+                {{ pet.Species }}
+            </p>
+
+            <p>
+                <strong>Breed:</strong>
+                {{ pet.Breed or 'Not specified' }}
+            </p>
+
+            <p>
+                <strong>Age:</strong>
+                {{ pet.Age if pet.Age is not none
+                   else 'Not specified' }}
+            </p>
+
+            <p>
+                <strong>Medical Needs:</strong>
+                {{ pet.MedicalNeeds or 'None specified' }}
+            </p>
+
+            <p>
+                <strong>Personality and Description:</strong>
+                {{ pet.TemperamentNotes or 'No description provided' }}
+            </p>
+
+        </div>
+
+        {% else %}
+
+            <p>You have not registered any pets yet.</p>
+
+        {% endfor %}
+
+        <div class="welcome-buttons">
+
+            <a href="/register-pet"
+               class="welcome-btn pet-btn">
+                + Register Another Pet
+            </a>
+
+            <a href="/dashboard"
+               class="welcome-btn login-btn">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+        <p class="love-note">
+            ♡ Happy pets. Happy hearts.
+        </p>
+
+    </div>
+
+</main>
+
+</body>
+</html>
